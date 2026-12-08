@@ -6,14 +6,12 @@
 # === config start ===
 
 # it is HIGHLY recommended to set the same password at all shellies
-PASSWORD=1234
+#PASSWORD=1234
 
 # list of shellies (fixed ip address would be good for reliability)
 declare -A shelly
-shelly[1]=192.168.0.134
-shelly[2]=192.168.0.136
-# shelly[3]=192.168.0.136
-# shelly[4]=192.168.0.137
+shelly[1]=192.168.0.178
+#shelly[2]=192.168.0.136
 
 # where the data should be stored (note that there is NO / at the end)
 data=/var/www/html/shelly/data

@@ -1,23 +1,26 @@
-import requests
-import json
-import time
-import threading
+import requests # skickar HTTP-förfrågningar till Shelly-enheten.
+import json # läser och skriver data i JSON-format.
+import time # används för tidsstämpeln och pausen mellan avläsningarna.
+import threading # låter avläsningen köras i bakgrunden medan webbservern arbetar.
 from http.server import HTTPServer, SimpleHTTPRequestHandler
-import os
+import os # kontrollerar bland annat om datafilen redan finns.
 
 # === CONFIG ===
-SHELLY_IP = "192.168.0.178"
-SHELLY_PASSWORD = "1234"
+SHELLY_IP = "192.168.0.2" # Shelly-enhetens adress på det lokala nätverket.
+#SHELLY_PASSWORD = "1234"
 POLL_INTERVAL = 60  # sekunder
-DATA_FILE = "shelly_data.json"
-PORT = 8080
+DATA_FILE = "pi-data.json"
+PORT = 8080 # Adressen blir http://localhost:8080 på datorn som kör programmet.
+start_energy = None
 # ==============
-
+#Funktionen
+#Den här funktionen gör en avläsning och försöker spara resultatet.
 def poll_shelly():
     """Pollar Shelly och sparar data till JSON-fil."""
     url = f"http://{SHELLY_IP}/rpc/Switch.GetStatus?id=0"
     
     try:
+        # Hämta svaret
         r = requests.get(url, timeout=5)
         data = r.json()
         
