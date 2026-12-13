@@ -6,7 +6,7 @@ from http.server import HTTPServer, SimpleHTTPRequestHandler
 import os # kontrollerar bland annat om datafilen redan finns.
 
 # === CONFIG ===
-SHELLY_IP = "192.168.0.2" # Shelly-enhetens adress på det lokala nätverket.
+SHELLY_IP = "*******" # Shelly-enhetens adress på det lokala nätverket.
 #SHELLY_PASSWORD = "1234"
 POLL_INTERVAL = 60  # sekunder
 DATA_FILE = "pi-data.json"
